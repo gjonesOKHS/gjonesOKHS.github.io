@@ -61,7 +61,7 @@ async function partition(array, left, right) {
 }
 
 // TODO 1: Implement swap
-// swaps two values in an array
+// This function swaps two values in an array
 function swap(array, i, j) {
   [array[i], array[j]] = [array[j], array[i]];
   drawSwap(array, i, j);
