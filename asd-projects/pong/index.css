@@ -4,11 +4,12 @@ body {
 }
 
 #board {
-  width: 440px;
-  height: 440px;
+  width: 700px;
+  height: 500px;
   border: 1px solid white;
   background-color: black;
   position: relative;
+  border-style: ridge;
 }
 
 #gameItem {
@@ -19,3 +20,35 @@ body {
 /*   left: 100px; */  /* Uncomment if you want to set a "starting" position */
 /*   top: 100px;  */  /* Uncomment if you want to set a "starting" position */
 }
+
+#paddle1 {
+  background-color: gold;
+  width: 10px;
+  height: 100px;
+  position: absolute;
+  border-radius: 20%;
+  left: 0px;
+  top: 200px;
+}
+
+
+#paddle2 {
+  background-color: silver;
+  width: 10px;
+  height: 100px;
+  position: absolute;
+  border-radius: 20%;
+  left: 690px;
+  top: 200px;
+}
+
+#ball {
+  background-color: palevioletred;
+  width: 25px;
+  height: 25px;
+  position: absolute;
+  border-radius: 50%;
+  left: 100px;   
+  top: 100px;    
+}
+
