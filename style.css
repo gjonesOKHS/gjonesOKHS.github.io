@@ -1,5 +1,5 @@
 body {
-    background-image: url(https://scontent-dfw5-2.xx.fbcdn.net/v/t39.30808-6/789432068_3720480184773836_5223479203224164008_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1280&ctp=s1920x1280&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=htKd8ZGK7wQQ7kNvwGXvc_G&_nc_oc=Adp7vKp_6mDt2PXQn0gFpnofaFaY-u9oHHLNR8re2xlKL4EOVK7RW77bqIYVNPZEgWg&_nc_zt=23&_nc_ht=scontent-dfw5-2.xx&_nc_gid=cgFaO5BT_hcvL2m7TT0g1g&_nc_ss=70289&oh=00_AQSMOPP7rFpwRSCzgWstIZQBuHLmzj4dN49efReF374Z7Q&oe=6B04C1D5);
+    background-image: url(https://mir-s3-cdn-cf.behance.net/project_modules/fs/9bc27292880429.5e569ff84e4d0.gif);
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -15,7 +15,7 @@ body {
 }
 
 nav {
-    border: 10px #91E5F6 ridge;
+    border: 10px #ff00ff ridge;
     margin: 0 auto;
     display: flex;
     padding:15px;
@@ -44,13 +44,13 @@ h1 {
 
 a {
     text-decoration: none;
-    color: #fff;
+    color: #ff00ff;
 }
 
 main {
     display: flex;
     margin-top: 20px;
-    border:10px #437C90 ridge;
+    border:10px #ff0ce6 ridge;
 }
 
 .sidebar {

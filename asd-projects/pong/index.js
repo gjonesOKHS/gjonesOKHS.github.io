@@ -10,21 +10,18 @@ function runProgram() {
   // Constant Variables
   const FRAME_RATE = 60;
   const FRAMES_PER_SECOND_INTERVAL = 1000 / FRAME_RATE;
-
+  const boardHeight = $("#board").height();
+  const boardTop = 0;
+  const boardWidth = $("#board").width();
+  const boardLeft = 0;
   // Game Item Objects
-  const paddle1 = makePaddles("left paddle");
-  const paddle2 = makePaddles("right paddle");
-  const ball = makeBall("ball");
-  const Key = {
-    UP: "ArrowUp",
-    DOWN: "ArrowDown",
-    W: "w",
-    S: "s"
-  }
+  const leftPaddle = Paddle("#paddle1");
+  const rightPaddle = Paddle("#paddle2");
+  const ball = Ball("#ball");
   // one-time setup
   let interval = setInterval(newFrame, FRAMES_PER_SECOND_INTERVAL); // execute newFrame every 0.0166 seconds (60 Frames per second)
-  $(document).on("eventType", handleEvent); // change 'eventType' to the type of event you want to handle
-
+  $(document).on("keydown", handleKeydown); // change 'eventType' to the type of event you want to handle
+  $(document).on("keyup", handleKeyup);
   ////////////////////////////////////////////////////////////////////////////////
   ///////////////////////// CORE LOGIC ///////////////////////////////////////////
   ////////////////////////////////////////////////////////////////////////////////
@@ -33,75 +30,143 @@ function runProgram() {
   On each "tick" of the timer, a new frame is dynamically drawn using JavaScript
   by calling this function and executing the code inside.
   */
-  function newFrame() {}
+  function newFrame() {
+    movePaddle();
+    redrawPaddle();
+    moveBall();
+    redrawBall();
+    resetBall();
+    paddleCollisions();
+    wallCollisions();
+  }
 
   /* 
   Called in response to events.
   */
-  function handleEvent(event) {}
-
+  
   ////////////////////////////////////////////////////////////////////////////////
   ////////////////////////// HELPER FUNCTIONS ////////////////////////////////////
   ////////////////////////////////////////////////////////////////////////////////
-  function makePaddles(id) {
-    var paddle = {};
-    paddle.id = "#id";
-    paddle.width = $("id").width();
-    paddle.height = $("id").height();
-    paddle.left = parseFloat($("id").css("left"));
-    paddle.top = parseFloat($("id").css("top"));
-    return paddle;
+
+  // creates an object for the paddle gameitems
+  function Paddle(paddleId) {
+    const paddleInstance = {};
+    paddleInstance.id = paddleId;
+    paddleInstance.height = $(paddleId).height();
+    paddleInstance.width = $(paddleId).width();
+    paddleInstance.x = parseFloat($(paddleId).css("left"));
+    paddleInstance.y = parseFloat($(paddleId).css("right"));
+    paddleInstance.speedX = 0;
+    paddleInstance.speedY = 0;
+    return paddleInstance;
   }
 
-  function makeBall(id) {
+  function Ball(ballId) {
     const ballInstance = {};
-    ballInstance.id = "id";
-    ballInstance.height = $("id").height();
-    ballInstance.width = $("id").width();
+    ballInstance.id = ballId;
+    ballInstance.height = $(ballId).height();
+    ballInstance.width = $(ballId).width();
+    ballInstance.x = parseFloat($(ballId).css("left"));
+    ballInstance.y = parseFloat($(ballId).css("top"));
+    ballInstance.speedX = -5;
+    ballInstance.speedY = -5;
     return ballInstance;
   }
 
-  function handleKeyDown(event) {
+  // makes paddles move when keys are pressed
+  function handleKeydown(event) {
     if (event.key === "w") {
-      paddle1.speedY = -5;
+      leftPaddle.speedY = -5;
     }
     if (event.key === "s") {
-      paddle1.speedY = 5;
-    }
-    if (event.key === "ArrowUp") {
-      paddle2.speedY = -5;
-    }
-    if (event.key === "ArrowDown") {
-      paddle2.speedY = 5;
-    }
-  }
-  function handleKeyup(event) {
-    if (event.key === "w") {
-      paddle1.speedY = 0;
-    }
-    if (event.key === "s") {
-      paddle1.speedY = 0;
+      leftPaddle.speedY = 5;
     }
 
     if (event.key === "ArrowUp") {
-      paddle2.speedY = 0;
+      rightPaddle.speedY = -5;
     }
     if (event.key === "ArrowDown") {
-      paddle2.speedY = 0;
+      rightPaddle.speedY = 5;
     }
   }
+
+  function handleKeyup(event) {
+    if (event.key === "w") {
+      leftPaddle.speedY = 0;
+    }
+    if (event.key === "s") {
+      leftPaddle.speedY = 0;
+    }
+
+    if (event.key === "ArrowUp") {
+      rightPaddle.speedY = 0;
+    }
+    if (event.key === "ArrowDown") {
+      rightPaddle.speedY = 0;
+    }
+  }
+
   function movePaddle() {
-    paddle1.y += paddle1.speedY;
-    paddle1.x += paddle1.speedX;
-    paddle2.y += paddle2.speedY;
-    paddle2.x += paddle2.speedX;
+    leftPaddle.y += leftPaddle.speedY;
+    rightPaddle.y += rightPaddle.speedY;
   }
-  function startBall() {
-    ball.speedX = Math.random() * 3 + 2 * Math.random() > 0.5 ? -1 : 1;
-    ball.speedY = Math.random();
-    ball.x
-    ball.y
+
+  function redrawPaddle() {
+    $("#paddle1").css("top", leftPaddle.y);
+    $("#paddle2").css("top", rightPaddle.y);
   }
+
+  function wallCollisions() {
+   if (leftPaddle.y <= boardTop) {
+    leftPaddle.y = boardTop;
+    redrawPaddle();
+   }
+   if (leftPaddle.y + leftPaddle.height >= boardHeight) {
+    leftPaddle.y = boardHeight - leftPaddle.height;
+    redrawPaddle();
+   }
+   if (rightPaddle.y <= boardTop) {
+    rightPaddle.y = boardTop;
+    redrawPaddle();
+   }
+   if (rightPaddle.y + rightPaddle.height >= boardHeight) {
+    rightPaddle.y = boardHeight - rightPaddle.height;
+    redrawPaddle();
+   }
+
+   if (ball.y <= boardTop) {
+    ball.speedY *= -1
+   }
+   if (ball.y + ball.height >= boardHeight) {
+    ball.speedY *= -1
+   }
+  }
+
+  function paddleCollisions() {
+    if (ball.x >= leftPaddle.x + leftPaddle.width && ball.y <= leftPaddle.y &&
+        ball.y >= leftPaddle.y + leftPaddle.height) {
+      ball.speedX *= -1;
+      redrawBall();
+    }
+  }
+
+  function moveBall() {
+    ball.x += ball.speedX;
+    ball.y += ball.speedY; 
+  }
+
+  function redrawBall() {
+    $("#ball").css("left", ball.x);
+    $("#ball").css("top", ball.y)
+  }
+
+  function resetBall() {
+    if (ball.x + ball.width >= boardWidth || ball.x <= boardLeft) {
+      ball.x = boardWidth / 2;
+      ball.y = boardHeight / 2;
+    }
+  }
+
   function endGame() {
     // stop the interval timer
     clearInterval(interval);
