@@ -1,24 +1,16 @@
 
 body {
   background-color: darkgreen;
-  background-image: url(https://img.magnific.com/free-photo/neon-gaming-background_23-2151932065.jpg?semt=ais_hybrid&w=740&q=80)
+  background-image: url(https://img.magnific.com/free-photo/neon-gaming-background_23-2151932065.jpg?semt=ais_hybrid&w=740&q=80);
+  position: absolute; 
 }
 
 #board {
-  width: 700px;
+  width: 750px;
   height: 500px;
   border: 1px ridge white;
   background-color: black;
   position: relative;
-}
-
-#gameItem {
-  background-color: white;
-  width: 700px;
-  height: 50px;
-  position: absolute;
-/*   left: 100px; */  /* Uncomment if you want to set a "starting" position */
-/*   top: 100px;  */  /* Uncomment if you want to set a "starting" position */
 }
 
 #paddle1 {
@@ -38,7 +30,7 @@ body {
   height: 100px;
   position: absolute;
   border-radius: 20%;
-  left: 690px;
+  left: 740px;
   top: 200px;
 }
 
@@ -52,3 +44,11 @@ body {
   top: 100px;    
 }
 
+#line {
+  border-left: 6px dashed white;
+  height: 500px;
+  position: absolute;
+  left: 50%;
+  margin-left: -3px;
+  top: 0;
+}
